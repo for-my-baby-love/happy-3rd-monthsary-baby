@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>For My Baby | Happy 3rd Monthsary</title>
+  <meta property="og:title" content="For My Baby ❤️ | Happy 3rd Monthsary" />
+  <meta property="og:description" content="A little card made with love for our 3rd monthsary." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://for-my-baby-love.github.io/happy-3rd-monthsary-baby/" />
+  <meta property="og:image" content="https://for-my-baby-love.github.io/happy-3rd-monthsary-baby/photos/pic-31.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 56S8 41 8 23a13 13 0 0 1 24-7 13 13 0 0 1 24 7c0 18-24 33-24 33z' fill='%236e1423' stroke='%23c9a227' stroke-width='3'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -589,15 +595,17 @@
       display: block;
       filter: contrast(1.03) saturate(1.04);
       opacity: 1;
-      transition: opacity 0.5s ease, transform 0.3s ease;
+      transition: opacity 0.5s ease;
+      animation: kenBurns 4s ease-out forwards;
+    }
+
+    @keyframes kenBurns {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.07); }
     }
 
     .photo-frame img.fading {
       opacity: 0;
-    }
-
-    .photo-frame:hover img {
-      transform: scale(1.03);
     }
 
     .pic-controls {
@@ -1124,15 +1132,15 @@
     const LITTLE_NOTES = [
       {
         front: "When you miss me 💕",
-        back: "Close your eyes for a second, Baby—Your Baby is thinking about you right now too. I'm always just one message away."
+        back: "Pikit ka sandali, Baby—iniisip din kita ngayon hehehe. Chat or call mo lang ako anytime, nandito lang ako palagi para sayo ❤️"
       },
       {
         front: "Why I adore you 🐰",
-        back: "Your laugh, your sweetness, and how cute you get over Rabi & Nabi, flowers, matcha, and Cinnamoroll—I love every little piece of you."
+        back: "Yung tawa mo, sweetness mo, at kung gaano ka ka-cute sa Rabi & Nabi, flowers, matcha, at Cinnamoroll—lahat ng tungkol sayo love na love ko hehehe"
       },
       {
         front: "My promise to you ❤️",
-        back: "Even when we keep things simple, my love for you will always be full effort. Happy 3rd monthsary, Baby. — Your Baby ❤️"
+        back: "Kahit simple lang minsan, laging full effort yung love ko sayo. Happy 3rd monthsary, Baby! Iloveyousomuchhhh — Your Baby ❤️"
       }
     ];
 
@@ -1320,6 +1328,9 @@
         fadeOutTimer = setTimeout(() => {
           picIdx = (picIdx + 1) % PHOTOS.length;
           currentPhoto.src = PHOTOS[picIdx].src;
+          currentPhoto.style.animation = "none";
+          void currentPhoto.offsetWidth;
+          currentPhoto.style.animation = "";
           requestAnimationFrame(() => {
             currentPhoto.classList.remove("fading");
           });
