@@ -161,16 +161,15 @@
         inset 0 0 0 8px rgba(255, 255, 255, 0.7),
         inset 0 0 0 9px rgba(201, 162, 39, 0.28);
       position: relative;
-      cursor: pointer;
+      cursor: default;
       transition: transform 0.35s ease, box-shadow 0.35s ease;
     }
 
     .card-cover:hover {
-      transform: translateY(-4px);
       box-shadow:
-        0 32px 75px rgba(67, 9, 19, 0.22),
+        0 30px 70px rgba(67, 9, 19, 0.2),
         inset 0 0 0 8px rgba(255, 255, 255, 0.8),
-        inset 0 0 0 9px rgba(201, 162, 39, 0.45);
+        inset 0 0 0 9px rgba(201, 162, 39, 0.42);
     }
 
     .card-cover.closing {
@@ -286,7 +285,7 @@
     .wax-seal-btn {
       width: 92px;
       height: 92px;
-      margin: 0 auto 1rem;
+      margin: 0 auto 1.45rem;
       border-radius: 50%;
       border: 2.5px solid var(--gold);
       background: radial-gradient(circle at 35% 35%, #a12036, var(--maroon-deep));
@@ -295,8 +294,13 @@
       place-items: center;
       font-size: 2.2rem;
       box-shadow: 0 12px 28px rgba(67, 9, 19, 0.35);
+      cursor: pointer;
       transition: transform 0.25s ease;
       animation: sealBeat 2s ease-in-out infinite;
+    }
+
+    .wax-seal-btn:hover {
+      transform: scale(1.1) rotate(-5deg);
     }
 
     @keyframes sealBeat {
@@ -305,8 +309,9 @@
       70% { transform: scale(1.02); }
     }
 
-    .card-cover:hover .wax-seal-btn {
-      transform: scale(1.08) rotate(-5deg);
+    .wax-seal-btn:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 4px;
     }
 
     .tap-hint {
@@ -939,7 +944,7 @@
 
   <main class="stage">
     <!-- CLOSED GREETING CARD -->
-    <section class="card-cover" id="card-cover" role="button" tabindex="0" aria-label="Open monthsary card for Baby">
+    <section class="card-cover" id="card-cover">
       <svg class="envelope-flap-svg" viewBox="0 0 600 155" preserveAspectRatio="none" aria-hidden="true">
         <polygon points="0,0 600,0 300,152" fill="rgba(253, 228, 236, 0.72)" />
         <path d="M0 0 L300 152 L600 0" fill="none" stroke="#C9A227" stroke-width="2.2" />
@@ -961,7 +966,7 @@
         <circle cx="11" cy="34" r="2" fill="#C9A227"/>
       </svg>
 
-      <div class="wax-seal-btn" style="margin-bottom: 1.45rem;">💌</div>
+      <button type="button" class="wax-seal-btn" id="open-seal-btn" aria-label="Open monthsary card for Baby">💌</button>
 
       <div class="cover-doodles" aria-hidden="true">
         <div class="doodle-circle">🍵</div>
@@ -1270,12 +1275,12 @@
 
     // Card open / close
     const cover = document.getElementById("card-cover");
+    const openSealBtn = document.getElementById("open-seal-btn");
     const inside = document.getElementById("card-inside");
     let cardOpened = false;
 
     function openCard() {
-      const seal = cover.querySelector(".wax-seal-btn");
-      const rect = (seal || cover).getBoundingClientRect();
+      const rect = openSealBtn.getBoundingClientRect();
       const cx = rect.left + rect.width / 2;
       const cy = rect.top + rect.height / 2;
 
@@ -1298,12 +1303,9 @@
       }, 420);
     }
 
-    cover.addEventListener("click", openCard);
-    cover.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        openCard();
-      }
+    openSealBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openCard();
     });
 
     document.getElementById("replay-btn").addEventListener("click", () => {
