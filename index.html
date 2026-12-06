@@ -234,8 +234,38 @@
     }
 
     .cover-title span {
-      color: var(--maroon);
+      background: linear-gradient(110deg, var(--maroon) 20%, var(--gold) 50%, var(--maroon) 80%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
       font-style: italic;
+      animation: goldShimmer 4s linear infinite;
+    }
+
+    @keyframes goldShimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    /* Envelope V-flap lines on the closed cover */
+    .envelope-flap-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.45;
+    }
+
+    .card-cover {
+      overflow: hidden;
+    }
+
+    .card-cover > *:not(.envelope-flap-svg):not(.corner-ornament) {
+      position: relative;
+      z-index: 2;
     }
 
     .cover-sub {
@@ -369,7 +399,53 @@
     }
 
     .vinyl-disc.spinning {
-      animation-play-state: running;
+      animation: spinDisc 7s linear infinite, discGlow 2.8s ease-in-out infinite;
+    }
+
+    @keyframes discGlow {
+      0%, 100% { box-shadow: 0 10px 26px rgba(67, 9, 19, 0.24), 0 0 18px rgba(201, 162, 39, 0.35); }
+      50% { box-shadow: 0 12px 34px rgba(110, 20, 35, 0.36), 0 0 30px rgba(244, 167, 187, 0.55); }
+    }
+
+    .lyric-line {
+      font-family: 'Caveat', cursive;
+      font-size: 1.15rem;
+      color: var(--maroon);
+      margin-top: 0.55rem;
+      opacity: 0.88;
+    }
+
+    /* Virtual Hug & Flowers Gift Button */
+    .gift-box {
+      text-align: center;
+      margin-bottom: 1.4rem;
+    }
+
+    .gift-btn {
+      background: linear-gradient(135deg, var(--maroon), var(--maroon-deep));
+      color: #fff5f8;
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      padding: 0.72rem 1.45rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(67, 9, 19, 0.2);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .gift-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(67, 9, 19, 0.28);
+    }
+
+    .gift-msg {
+      font-family: 'Caveat', cursive;
+      font-size: 1.35rem;
+      color: var(--maroon);
+      margin-top: 0.6rem;
+      min-height: 1.8rem;
     }
 
     .vinyl-disc img {
@@ -808,6 +884,10 @@
   <main class="stage">
     <!-- CLOSED GREETING CARD -->
     <section class="card-cover" id="card-cover" role="button" tabindex="0" aria-label="Open monthsary card for Baby">
+      <svg class="envelope-flap-svg" viewBox="0 0 600 480" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0 L300 250 L600 0" fill="none" stroke="#C9A227" stroke-width="2" stroke-dasharray="6 5" />
+        <path d="M0 480 L235 280 M600 480 L365 280" fill="none" stroke="#F4A7BB" stroke-width="1.6" />
+      </svg>
       <svg class="corner-ornament tl" viewBox="0 0 80 80" fill="none" aria-hidden="true">
         <path d="M8 54V22C8 14.3 14.3 8 22 8H54" stroke="#C9A227" stroke-width="2" stroke-linecap="round"/>
         <path d="M16 42C16 24 24 16 42 16" stroke="#F4A7BB" stroke-width="2" stroke-linecap="round"/>
@@ -905,6 +985,7 @@
           <div class="vinyl-disc" id="music-disc" role="button" tabindex="0" title="Tap to play/pause music" aria-label="Spinning album disc for The Only Exception">
             <img src="album.jpg" alt="Paramore - Brand New Eyes" />
           </div>
+          <div class="lyric-line">♪ “You are the only exception...” ♪</div>
         </div>
         <div class="inside-date">Happy 3rd Monthsary, Baby! ❤️</div>
         <h2 class="inside-heading">To My Favorite Person</h2>
@@ -980,6 +1061,12 @@
             <span class="live-label">Secs</span>
           </div>
         </div>
+      </div>
+
+      <!-- Virtual Hug & Flowers -->
+      <div class="gift-box">
+        <button type="button" class="gift-btn" id="gift-btn">💐 Send Baby Flowers &amp; a Hug 🧸</button>
+        <div class="gift-msg" id="gift-msg"></div>
       </div>
 
       <div class="card-footer">
@@ -1338,6 +1425,29 @@
       requestAnimationFrame(animateBurst);
     }
     animateBurst();
+
+    // Virtual Hug & Flowers button + tap-anywhere mini hearts
+    const giftBtn = document.getElementById("gift-btn");
+    const giftMsg = document.getElementById("gift-msg");
+    const GIFT_MESSAGES = [
+      "Big warm hug + fresh flowers for my Baby! 💐🧸❤️",
+      "Sending 1,000 kisses and a bouquet just for you! 💐💕",
+      "One giant plushie-level hug from Your Baby! 🧸❤️"
+    ];
+    let giftCount = 0;
+
+    giftBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const rect = giftBtn.getBoundingClientRect();
+      launchHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 48, 0.95);
+      giftMsg.textContent = GIFT_MESSAGES[giftCount % GIFT_MESSAGES.length];
+      giftCount++;
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!cardOpened) return;
+      launchHeartBurst(e.clientX, e.clientY, 7, 0.42);
+    });
 
     // Gentle floating petals on cover -> continuous falling hearts once opened!
     const canvas = document.getElementById("petals-canvas");
