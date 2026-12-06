@@ -255,19 +255,20 @@
       100% { background-position: 200% center; }
     }
 
-    /* Envelope V-flap lines on the closed cover */
+    /* Envelope V-flap at top of the closed cover */
     .envelope-flap-svg {
       position: absolute;
-      inset: 0;
+      top: 0;
+      left: 0;
       width: 100%;
-      height: 100%;
+      height: 155px;
       pointer-events: none;
       z-index: 1;
-      opacity: 0.45;
     }
 
     .card-cover {
       overflow: hidden;
+      padding: 4.1rem 1.5rem 2.6rem;
     }
 
     .card-cover > *:not(.envelope-flap-svg):not(.corner-ornament) {
@@ -846,7 +847,13 @@
         padding: 0 1.1rem;
       }
       .cover-sub {
-        font-size: 1.38rem;
+        font-size: 1.32rem;
+      }
+      .card-cover {
+        padding: 3.35rem 1.15rem 2.25rem;
+      }
+      .envelope-flap-svg {
+        height: 128px;
       }
       .letter-sign {
         font-size: 1.28rem;
@@ -933,25 +940,9 @@
   <main class="stage">
     <!-- CLOSED GREETING CARD -->
     <section class="card-cover" id="card-cover" role="button" tabindex="0" aria-label="Open monthsary card for Baby">
-      <svg class="envelope-flap-svg" viewBox="0 0 600 480" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 0 L300 250 L600 0" fill="none" stroke="#C9A227" stroke-width="2" stroke-dasharray="6 5" />
-        <path d="M0 480 L235 280 M600 480 L365 280" fill="none" stroke="#F4A7BB" stroke-width="1.6" />
-      </svg>
-      <svg class="corner-ornament tl" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-        <path d="M8 54V22C8 14.3 14.3 8 22 8H54" stroke="#C9A227" stroke-width="2" stroke-linecap="round"/>
-        <path d="M16 42C16 24 24 16 42 16" stroke="#F4A7BB" stroke-width="2" stroke-linecap="round"/>
-        <circle cx="22" cy="22" r="4.5" fill="#6E1423" stroke="#C9A227" stroke-width="1.4"/>
-        <circle cx="15" cy="15" r="2.5" fill="#F4A7BB"/>
-        <circle cx="34" cy="11" r="2" fill="#C9A227"/>
-        <circle cx="11" cy="34" r="2" fill="#C9A227"/>
-      </svg>
-      <svg class="corner-ornament tr" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-        <path d="M8 54V22C8 14.3 14.3 8 22 8H54" stroke="#C9A227" stroke-width="2" stroke-linecap="round"/>
-        <path d="M16 42C16 24 24 16 42 16" stroke="#F4A7BB" stroke-width="2" stroke-linecap="round"/>
-        <circle cx="22" cy="22" r="4.5" fill="#6E1423" stroke="#C9A227" stroke-width="1.4"/>
-        <circle cx="15" cy="15" r="2.5" fill="#F4A7BB"/>
-        <circle cx="34" cy="11" r="2" fill="#C9A227"/>
-        <circle cx="11" cy="34" r="2" fill="#C9A227"/>
+      <svg class="envelope-flap-svg" viewBox="0 0 600 155" preserveAspectRatio="none" aria-hidden="true">
+        <polygon points="0,0 600,0 300,152" fill="rgba(253, 228, 236, 0.72)" />
+        <path d="M0 0 L300 152 L600 0" fill="none" stroke="#C9A227" stroke-width="2.2" />
       </svg>
       <svg class="corner-ornament bl" viewBox="0 0 80 80" fill="none" aria-hidden="true">
         <path d="M8 54V22C8 14.3 14.3 8 22 8H54" stroke="#C9A227" stroke-width="2" stroke-linecap="round"/>
@@ -969,6 +960,9 @@
         <circle cx="34" cy="11" r="2" fill="#C9A227"/>
         <circle cx="11" cy="34" r="2" fill="#C9A227"/>
       </svg>
+
+      <div class="wax-seal-btn" style="margin-bottom: 1.45rem;">💌</div>
+
       <div class="cover-doodles" aria-hidden="true">
         <div class="doodle-circle">🍵</div>
         <div class="doodle-circle">
@@ -989,9 +983,7 @@
 
       <div class="cover-pill">December 7, 2026 • 3rd Monthsary</div>
       <h1 class="cover-title">For My <span>Baby</span></h1>
-      <p class="cover-sub">A little card from Your Baby ♥️</p>
-
-      <div class="wax-seal-btn">💌</div>
+      <p class="cover-sub" style="margin-bottom: 0.4rem;">A little card from Your Baby ♥️</p>
     </section>
 
     <!-- OPENED GREETING CARD -->
